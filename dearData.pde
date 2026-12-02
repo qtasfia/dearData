@@ -1,6 +1,7 @@
 void setup() {
   size(800, 800);
   background(255);
+  data = loadTable("adverts.csv", "header");
 }
 void draw() {
   fill(255,0,0);
