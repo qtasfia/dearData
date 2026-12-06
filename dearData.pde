@@ -1,4 +1,3 @@
-
 Table data;
 
 float[] xPositions;
@@ -6,8 +5,7 @@ float[] yPositions;
 float[] circleSizes;
 
 void setup() {
-  size(900, 700);
-  background(250);
+  size(1200, 900);
 
   data =loadTable("adverts.csv", "header");
   xPositions =new float[data.getRowCount()];
@@ -26,11 +24,35 @@ void setup() {
     } else {
       circleSizes[i] =150;
     }
+    
+    boolean overlapping =true;
+    
+    while (overlapping){
 
-    xPositions[i] =random(100, width - 100);
-    yPositions[i] =random(100, height - 100);
+      xPositions[i] =random(100, width - 100);
+      yPositions[i] =random(100, height - 100);
+      
+       overlapping =false;
+
+      for (int j = 0; j < i; j++){
+
+        float distance =dist(
+          xPositions[i], yPositions[i],
+          xPositions[j], yPositions[j]
+        );
+
+        float minDistance=
+          (circleSizes[i] + circleSizes[j]) /2 +10;
+
+        if (distance <minDistance) {
+          overlapping =true;
+          break;
+        }
+      }
+    }
   }
 }
+
 
 void draw() {
   background(255);
