@@ -14,9 +14,18 @@ void setup() {
   for (int i =0; i < data.getRowCount(); i++) {
 
     int amount =data.getInt(i, "amount");
-    float multiplier = 25;
+    
 
-    circleSizes[i] = amount * multiplier;
+    if (amount ==1) {
+      circleSizes[i] = 35;
+    } else if (amount <= 5) {
+      circleSizes[i] =60;
+    } else if (amount <=10) {
+      circleSizes[i] =100;
+    } else if (amount <=25) {
+      circleSizes[i]=120; }
+      else {
+      circleSizes[i] =220;}
     
     boolean overlapping =true;
     
@@ -42,37 +51,58 @@ void setup() {
           break;
         }
       }
-    }
-  }
-}
-
+    }}}
 
 void draw() {
   background(255);
+  float onlineX =100;
+  float billboardX =350;
+  float transportX =600;
+  float shopsX =850;
 
-  for (int i =0; i <data.getRowCount(); i++) {
+  float rectY =50;
+  float rectW =150;
+  float rectH =80;
 
-    String advert =data.getString(i, "advert");
+  fill(230);
+  stroke(0);
+  strokeWeight(1);
 
-    float x =xPositions[i];
-    float y =yPositions[i];
-    float circleSize =circleSizes[i];
+  rect(onlineX,rectY,rectW,rectH);
+  rect(billboardX,rectY,rectW,rectH);
+  rect(transportX,rectY,rectW,rectH);
+  rect(shopsX,rectY,rectW,rectH);
 
-    String category = data.getString(i, "category");
+  fill(0);
+  textAlign(CENTER, CENTER);
 
-if (category.equals("media")) {
-  fill(201,77,255);       
-} else if (category.equals("food")) {
-  fill(255,193,77);      
+  text("Online",onlineX + rectW/2,rectY + rectH/2);
+  text("Billboards", billboardX +rectW/2, rectY + rectH/2);
+  text("Public Transport",transportX +rectW/2,rectY +rectH/2);
+  text("Shops", shopsX +rectW/2, rectY +rectH/2);
+
+    for (int i =0; i<data.getRowCount(); i++) {
+
+      String advert =data.getString(i, "advert");
+
+      float x =xPositions[i];
+      float y =yPositions[i];
+      float circleSize =circleSizes[i];
+
+      String category = data.getString(i, "category");
+
+  if (category.equals("media")) {
+    fill(201,77,255);       
+}  else if (category.equals("food")) {
+    fill(255,193,77);      
 } else if (category.equals("beauty")) {
-  fill(150, 180, 220);      
+    fill(150, 180, 220);      
 } else if (category.equals("service")) {
-  fill(76,234,82);       
+    fill(76,234,82);       
 } else if (category.equals("clothing")) {
-  fill(206,59,59);         
+    fill(206,59,59);         
 } else {
-  fill(0,137, 129); 
-}
+    fill(0,137, 129); }  
 
 noStroke();
 ellipse(x, y, circleSize, circleSize);
@@ -82,6 +112,5 @@ ellipse(x, y, circleSize, circleSize);
 
     fill(0);
     textAlign(CENTER);
-    text(advert, x, y +circleSize /2 +15);
-  }
+    text(advert, x, y +circleSize /2 +15);}
 }
