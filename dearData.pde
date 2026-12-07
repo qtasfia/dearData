@@ -14,16 +14,9 @@ void setup() {
   for (int i =0; i < data.getRowCount(); i++) {
 
     int amount =data.getInt(i, "amount");
+    float multiplier = 25;
 
-    if (amount ==1) {
-      circleSizes[i] = 30;
-    } else if (amount <= 5) {
-      circleSizes[i] =60;
-    } else if (amount <=10) {
-      circleSizes[i] =100;
-    } else {
-      circleSizes[i] =150;
-    }
+    circleSizes[i] = amount * multiplier;
     
     boolean overlapping =true;
     
@@ -78,7 +71,7 @@ if (category.equals("media")) {
 } else if (category.equals("clothing")) {
   fill(206,59,59);         
 } else {
-  fill(0,0,0); 
+  fill(0,137, 129); 
 }
 
 noStroke();
