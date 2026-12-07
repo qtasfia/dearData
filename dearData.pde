@@ -65,7 +65,24 @@ void draw() {
     float y =yPositions[i];
     float circleSize =circleSizes[i];
 
-    fill(150, 180, 220);
+    String category = data.getString(i, "category");
+
+if (category.equals("media")) {
+  fill(201,77,255);       
+} else if (category.equals("food")) {
+  fill(255,193,77);      
+} else if (category.equals("beauty")) {
+  fill(150, 180, 220);      
+} else if (category.equals("service")) {
+  fill(76,234,82);       
+} else if (category.equals("clothing")) {
+  fill(206,59,59);         
+} else {
+  fill(0,0,0); 
+}
+
+noStroke();
+ellipse(x, y, circleSize, circleSize);
     noStroke();
 
     ellipse(x, y, circleSize, circleSize);
