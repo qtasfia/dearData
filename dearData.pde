@@ -11,21 +11,11 @@ void setup() {
   xPositions =new float[data.getRowCount()];
   yPositions =new float[data.getRowCount()];
   circleSizes =new float[data.getRowCount()];
-  for (int i =0; i < data.getRowCount(); i++) {
+  for (int i =0; i< data.getRowCount(); i++) {
 
     int amount =data.getInt(i, "amount");
-    
 
-    if (amount ==1) {
-      circleSizes[i] = 35;
-    } else if (amount <= 5) {
-      circleSizes[i] =60;
-    } else if (amount <=10) {
-      circleSizes[i] =100;
-    } else if (amount <=25) {
-      circleSizes[i]=120; }
-      else {
-      circleSizes[i] =220;}
+    circleSizes[i] =calculateSize(amount);
     
     boolean overlapping =true;
     
@@ -51,8 +41,8 @@ void setup() {
           break;
         }
       }
-    }}}
-
+    }
+  }}
 void draw() {
   background(255);
   float onlineX =100;
@@ -102,7 +92,7 @@ void draw() {
 } else if (category.equals("clothing")) {
     fill(206,59,59);         
 } else {
-    fill(0,137, 129); }  
+    fill(0,137, 129); }
 
 noStroke();
 ellipse(x, y, circleSize, circleSize);
@@ -112,5 +102,7 @@ ellipse(x, y, circleSize, circleSize);
 
     fill(0);
     textAlign(CENTER);
-    text(advert, x, y +circleSize /2 +15);}
-}
+    text(advert, x, y +circleSize /2 +15);
+  }}
+float calculateSize(int timesSeen) {
+  return timesSeen * 22;}
