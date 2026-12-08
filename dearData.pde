@@ -14,38 +14,65 @@ void setup() {
   for (int i =0; i <data.getRowCount(); i++) {
 
     int amount = data.getInt(i, "transport ")
-            + data.getInt(i, "online")
+            +data.getInt(i, "online")
             + data.getInt(i, "billboard")
             + data.getInt(i, "shops");
     Advert advert =new Advert(amount);
     circleSizes[i] =advert.circleSize;
     
     boolean overlapping =true;
-    
-    while (overlapping){
 
-      xPositions[i] =random(100, width -300);
-      yPositions[i] =random(100, height -300);
-      
-       overlapping =false;
+while (overlapping) {
+  xPositions[i] =random(100, width -300);
+  yPositions[i] =random(100, height -300);
 
-      for (int j = 0; j < i; j++){
+  overlapping = false;
 
-        float distance =dist(
-          xPositions[i], yPositions[i],
-          xPositions[j], yPositions[j]
-        );
+  // Check Online rectangle
+  if (xPositions[i] +circleSizes[i]/2 >350 &&
+      xPositions[i] -circleSizes[i]/2 <490 &&
+      yPositions[i] +circleSizes[i]/2 >250 &&
+      yPositions[i] -circleSizes[i]/2 <330) {
+    overlapping =true;
+  }
 
-        float minDistance=
-          (circleSizes[i] + circleSizes[j]) /2 +10;
+  // Check Billboards rectangle
+  if (xPositions[i] +circleSizes[i]/2 >950 &&
+      xPositions[i] -circleSizes[i]/2 <1090 &&
+      yPositions[i] +circleSizes[i]/2 >250 &&
+      yPositions[i] -circleSizes[i]/2 <330) {
+    overlapping = true;
+  }
 
-        if (distance <minDistance) {
-          overlapping =true;
-          break;
-        }
-      }
+  if (xPositions[i] +circleSizes[i]/2 >350 &&
+      xPositions[i] -circleSizes[i]/2 <490 &&
+      yPositions[i]  +circleSizes[i]/2 >550 &&
+      yPositions[i] -circleSizes[i]/2 <630) {
+    overlapping = true;
+  }
+
+  if (xPositions[i] +circleSizes[i]/2 >950 &&
+      xPositions[i] -circleSizes[i]/2 <1090 &&
+      yPositions[i] +circleSizes[i]/2 >550 &&
+      yPositions[i] -circleSizes[i]/2 <630) {
+    overlapping = true;
+  }
+
+  for (int j =0; j <i; j++) {
+    float distance =dist(
+      xPositions[i],yPositions[i],
+      xPositions[j],yPositions[j]
+    );
+
+    float minDistance=
+      (circleSizes[i] +circleSizes[j]) /2 +10;
+
+    if (distance <minDistance) {
+      overlapping =true;
+      break;
     }
-  }}
+  }}}}
+
 
 void draw() {
   background(255);
@@ -123,11 +150,10 @@ class Advert {
   if (amount <=5) {
     circleSize =32;
   } else if (amount <=10) {
-    circleSize =60;
+    circleSize =70;
   } else if (amount <=15) {
     circleSize =90;
   } else if (amount <=25) {
     circleSize =100;
   } else {
-    circleSize =110;}}
-  }
+    circleSize =150;}}}
