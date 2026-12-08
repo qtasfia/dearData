@@ -5,17 +5,20 @@ float[] yPositions;
 float[] circleSizes;
 
 void setup() {
-  size(1200, 900);
+  size(1500, 1200);
 
   data =loadTable("adverts.csv", "header");
   xPositions =new float[data.getRowCount()];
   yPositions =new float[data.getRowCount()];
   circleSizes =new float[data.getRowCount()];
-  for (int i =0; i< data.getRowCount(); i++) {
+  for (int i =0; i < data.getRowCount(); i++) {
 
-    int amount =data.getInt(i, "amount");
-
-    circleSizes[i] =calculateSize(amount);
+    int amount = data.getInt(i, "transport")
+            +data.getInt(i,"online")
+            +data.getInt(i,"billboard")
+            +data.getInt(i, "shops");
+    Advert advert =new Advert(amount);
+    circleSizes[i] =advert.circleSize;
     
     boolean overlapping =true;
     
@@ -42,7 +45,10 @@ void setup() {
         }
       }
     }
-  }}
+  }
+}
+
+
 void draw() {
   background(255);
   float onlineX =100;
@@ -92,7 +98,8 @@ void draw() {
 } else if (category.equals("clothing")) {
     fill(206,59,59);         
 } else {
-    fill(0,137, 129); }
+    fill(0,137, 129); 
+}
 
 noStroke();
 ellipse(x, y, circleSize, circleSize);
@@ -103,6 +110,24 @@ ellipse(x, y, circleSize, circleSize);
     fill(0);
     textAlign(CENTER);
     text(advert, x, y +circleSize /2 +15);
-  }}
-float calculateSize(int timesSeen) {
-  return timesSeen * 22;}
+  }
+}
+class Advert {
+
+  float circleSize;
+
+  Advert(int amount) {
+
+    if (amount == 1) {
+      circleSize = 35;
+    } else if (amount <= 5) {
+      circleSize = 60;
+    } else if (amount <= 10) {
+      circleSize = 100;
+    } else if (amount <= 25) {
+      circleSize = 120;
+    } else {
+      circleSize = 250;
+    }
+  }
+}
