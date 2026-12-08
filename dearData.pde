@@ -5,7 +5,7 @@ float[] yPositions;
 float[] circleSizes;
 
 void setup() {
-  size(1500, 1200);
+  size(1500, 1070);
 
   data =loadTable("adverts.csv", "header");
   xPositions =new float[data.getRowCount()];
@@ -24,8 +24,8 @@ void setup() {
     
     while (overlapping){
 
-      xPositions[i] =random(90, width -90);
-      yPositions[i] =random(90, height -90);
+      xPositions[i] =random(100, width -300);
+      yPositions[i] =random(100, height -300);
       
        overlapping =false;
 
@@ -45,37 +45,39 @@ void setup() {
         }
       }
     }
-  }
-}
-
+  }}
 
 void draw() {
   background(255);
-  float onlineX =100;
-  float billboardX =350;
-  float transportX =600;
-  float shopsX =850;
+  float onlineX =350;
+float billboardX =950;
+float transportX =350;
+float shopsX =950;
 
-  float rectY =50;
-  float rectW =150;
-  float rectH =80;
+float onlineY =250;
+float billboardY =250;
+float transportY =550;
+float shopsY =550;
 
-  fill(230);
-  stroke(0);
-  strokeWeight(1);
+float rectW =140;
+float rectH =80;
 
-  rect(onlineX,rectY,rectW,rectH);
-  rect(billboardX,rectY,rectW,rectH);
-  rect(transportX,rectY,rectW,rectH);
-  rect(shopsX,rectY,rectW,rectH);
+fill(230);
+stroke(0);
+strokeWeight(1);
 
-  fill(0);
-  textAlign(CENTER, CENTER);
+rect(onlineX, onlineY, rectW, rectH);
+rect(billboardX, billboardY, rectW, rectH);
+rect(transportX, transportY, rectW, rectH);
+rect(shopsX, shopsY, rectW, rectH);
 
-  text("Online",onlineX + rectW/2,rectY + rectH/2);
-  text("Billboards", billboardX +rectW/2, rectY + rectH/2);
-  text("Public Transport",transportX +rectW/2,rectY +rectH/2);
-  text("Shops", shopsX +rectW/2, rectY +rectH/2);
+fill(0);
+textAlign(CENTER, CENTER);
+
+text("Online", onlineX +rectW/2, onlineY +rectH/2);
+text("Billboards", billboardX +rectW/2, billboardY +rectH/2);
+text("Public Transport", transportX +rectW/2,transportY + rectH/2);
+text("Shops", shopsX +rectW/2, shopsY +rectH/2);
 
     for (int i =0; i<data.getRowCount(); i++) {
 
@@ -127,6 +129,5 @@ class Advert {
   } else if (amount <=25) {
     circleSize =100;
   } else {
-    circleSize =110;}
-}
+    circleSize =110;}}
   }
