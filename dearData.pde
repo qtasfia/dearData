@@ -11,12 +11,12 @@ void setup() {
   xPositions =new float[data.getRowCount()];
   yPositions =new float[data.getRowCount()];
   circleSizes =new float[data.getRowCount()];
-  for (int i =0; i < data.getRowCount(); i++) {
+  for (int i =0; i <data.getRowCount(); i++) {
 
-    int amount = data.getInt(i, "transport")
-            +data.getInt(i,"online")
-            +data.getInt(i,"billboard")
-            +data.getInt(i, "shops");
+    int amount = data.getInt(i, "transport ")
+            + data.getInt(i, "online")
+            + data.getInt(i, "billboard")
+            + data.getInt(i, "shops");
     Advert advert =new Advert(amount);
     circleSizes[i] =advert.circleSize;
     
@@ -24,8 +24,8 @@ void setup() {
     
     while (overlapping){
 
-      xPositions[i] =random(100, width - 100);
-      yPositions[i] =random(100, height - 100);
+      xPositions[i] =random(90, width -90);
+      yPositions[i] =random(90, height -90);
       
        overlapping =false;
 
@@ -118,16 +118,15 @@ class Advert {
 
   Advert(int amount) {
 
-    if (amount == 1) {
-      circleSize = 35;
-    } else if (amount <= 5) {
-      circleSize = 60;
-    } else if (amount <= 10) {
-      circleSize = 100;
-    } else if (amount <= 25) {
-      circleSize = 120;
-    } else {
-      circleSize = 250;
-    }
-  }
+  if (amount <=5) {
+    circleSize =32;
+  } else if (amount <=10) {
+    circleSize =60;
+  } else if (amount <=15) {
+    circleSize =90;
+  } else if (amount <=25) {
+    circleSize =100;
+  } else {
+    circleSize =110;}
 }
+  }
