@@ -76,6 +76,49 @@ while (overlapping) {
 
 void draw() {
   background(255);
+  for (int i = 0; i < data.getRowCount(); i++) {
+
+  float x = xPositions[i];
+  float y = yPositions[i];
+
+  String interest = data.getString(i, "interest");
+
+  float thickness = 1;
+
+  if (interest.equals("No")) {
+    thickness = 1;
+} else if (interest.equals("Slightly")) {
+    thickness = 2;
+} else if (interest.equals("Mostly")) {
+    thickness = 5;
+} else if (interest.equals("Fully")) {
+    thickness = 8;
+}
+
+
+  stroke(100, 100, 100, 150);
+  strokeWeight(thickness);
+
+  // Online
+  if (data.getInt(i, "online") > 0) {
+    line(420, 290, x, y);
+  }
+
+  // Billboards
+  if (data.getInt(i, "billboard") > 0) {
+    line(1020, 290, x, y);
+  }
+
+  // Public Transport
+  if (data.getInt(i, "transport ") > 0) {
+    line(420, 590, x, y);
+  }
+
+  // Shops
+  if (data.getInt(i, "shops") > 0) {
+    line(1020, 590, x, y);
+  }
+}
   float onlineX =350;
 float billboardX =950;
 float transportX =350;
