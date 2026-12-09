@@ -5,7 +5,7 @@ float[] yPositions;
 float[] circleSizes;
 
 void setup() {
-  size(1500, 1070);
+  size(1450, 1050);
 
   data =loadTable("adverts.csv", "header");
   xPositions =new float[data.getRowCount()];
@@ -28,7 +28,6 @@ while (overlapping) {
 
   overlapping = false;
 
-  // Check Online rectangle
   if (xPositions[i] +circleSizes[i]/2 >350 &&
       xPositions[i] -circleSizes[i]/2 <490 &&
       yPositions[i] +circleSizes[i]/2 >250 &&
@@ -36,7 +35,6 @@ while (overlapping) {
     overlapping =true;
   }
 
-  // Check Billboards rectangle
   if (xPositions[i] +circleSizes[i]/2 >950 &&
       xPositions[i] -circleSizes[i]/2 <1090 &&
       yPositions[i] +circleSizes[i]/2 >250 &&
@@ -55,7 +53,7 @@ while (overlapping) {
       xPositions[i] -circleSizes[i]/2 <1090 &&
       yPositions[i] +circleSizes[i]/2 >550 &&
       yPositions[i] -circleSizes[i]/2 <630) {
-    overlapping = true;
+    overlapping =true;
   }
 
   for (int j =0; j <i; j++) {
@@ -76,48 +74,41 @@ while (overlapping) {
 
 void draw() {
   background(255);
-  for (int i = 0; i < data.getRowCount(); i++) {
+  for (int i = 0; i <data.getRowCount(); i++) {
 
-  float x = xPositions[i];
-  float y = yPositions[i];
+  float x =xPositions[i];
+  float y =yPositions[i];
 
-  String interest = data.getString(i, "interest");
+  String interest =data.getString(i, "interest");
 
-  float thickness = 1;
+  float thickness =1;
 
   if (interest.equals("No")) {
     thickness = 1;
 } else if (interest.equals("Slightly")) {
-    thickness = 2;
+    thickness =2;
 } else if (interest.equals("Mostly")) {
-    thickness = 5;
+    thickness =5;
 } else if (interest.equals("Fully")) {
-    thickness = 8;
+    thickness =8;
 }
 
 
   stroke(100, 100, 100, 150);
   strokeWeight(thickness);
 
-  // Online
   if (data.getInt(i, "online") > 0) {
-    line(420, 290, x, y);
-  }
+    line(420, 290, x, y);  }
 
-  // Billboards
-  if (data.getInt(i, "billboard") > 0) {
-    line(1020, 290, x, y);
-  }
+  if (data.getInt(i, "billboard") >0) {
+    line(1020, 290, x, y);  }
 
-  // Public Transport
-  if (data.getInt(i, "transport ") > 0) {
-    line(420, 590, x, y);
-  }
 
-  // Shops
-  if (data.getInt(i, "shops") > 0) {
-    line(1020, 590, x, y);
-  }
+  if (data.getInt(i, "transport ") >0) {
+    line(420, 590, x, y);}
+
+  if (data.getInt(i, "shops") >0) {
+    line(1020, 590, x, y);  }
 }
   float onlineX =350;
 float billboardX =950;
@@ -132,21 +123,67 @@ float shopsY =550;
 float rectW =140;
 float rectH =80;
 
-fill(230);
-stroke(0);
-strokeWeight(1);
+for (int i =0; i < data.getRowCount(); i++) {
 
+  float x =xPositions[i];
+  float y =yPositions[i];
+
+  String interest =data.getString(i, "interest");
+
+  float thickness =1;
+
+  if (interest.equals("No")) {
+    thickness =1;
+  } else if (interest.equals("Slightly")) {
+    thickness =2;
+  } else if (interest.equals("Mostly")) {
+    thickness =5;
+  } else if (interest.equals("Fully")) {
+    thickness =8;
+  }
+
+  strokeWeight(thickness);
+
+  if (data.getInt(i, "online") >0) {
+    stroke(60, 130, 230, 150);
+    line(420, 290, x, y);
+  }
+
+  if (data.getInt(i, "billboard") >0) {
+    stroke(240, 150, 50, 150);
+    line(1020, 290, x, y);
+  }
+
+  if (data.getInt(i, "transport ") >0) {
+    stroke(160, 90, 210, 150);
+    line(420, 590, x, y);
+  }
+
+  if (data.getInt(i, "shops") >0) {
+    stroke(60, 180, 100, 150);
+    line(1020, 590, x, y);
+  }
+}
+fill(60, 130, 230);
 rect(onlineX, onlineY, rectW, rectH);
+
+fill(240, 150, 50);
 rect(billboardX, billboardY, rectW, rectH);
+
+fill(250, 82, 198);
 rect(transportX, transportY, rectW, rectH);
+
+
+fill(60, 180, 100);
 rect(shopsX, shopsY, rectW, rectH);
+
 
 fill(0);
 textAlign(CENTER, CENTER);
 
-text("Online", onlineX +rectW/2, onlineY +rectH/2);
+text("Online", onlineX +rectW/2, onlineY + rectH/2);
 text("Billboards", billboardX +rectW/2, billboardY +rectH/2);
-text("Public Transport", transportX +rectW/2,transportY + rectH/2);
+text("Public Transport", transportX +rectW/2, transportY +rectH/2);
 text("Shops", shopsX +rectW/2, shopsY +rectH/2);
 
     for (int i =0; i<data.getRowCount(); i++) {
