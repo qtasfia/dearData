@@ -132,13 +132,13 @@ for (int i =0; i < data.getRowCount(); i++) {
 
   float thickness =1;
 
-  if (interest.equals("No")) {
+  if (interest.equals("no")) {
     thickness =1;
-  } else if (interest.equals("Slightly")) {
+  } else if (interest.equals("slightly")) {
     thickness =2;
-  } else if (interest.equals("Mostly")) {
+  } else if (interest.equals("nostly")) {
     thickness =5;
-  } else if (interest.equals("Fully")) {
+  } else if (interest.equals("fully")) {
     thickness =8;
   }
 
@@ -155,7 +155,7 @@ for (int i =0; i < data.getRowCount(); i++) {
   }
 
   if (data.getInt(i, "transport ") >0) {
-    stroke(160, 90, 210, 150);
+    stroke(250, 82, 198, 150);
     line(420, 590, x, y);
   }
 
@@ -164,6 +164,7 @@ for (int i =0; i < data.getRowCount(); i++) {
     line(1020, 590, x, y);
   }
 }
+noStroke();
 fill(60, 130, 230);
 rect(onlineX, onlineY, rectW, rectH);
 
