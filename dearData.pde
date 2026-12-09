@@ -5,7 +5,7 @@ float[] yPositions;
 float[] circleSizes;
 
 void setup() {
-  size(1450, 1050);
+  size(1220, 1045);
 
   data =loadTable("adverts.csv", "header");
   xPositions =new float[data.getRowCount()];
@@ -23,8 +23,8 @@ void setup() {
     boolean overlapping =true;
 
 while (overlapping) {
-  xPositions[i] =random(100, width -300);
-  yPositions[i] =random(100, height -300);
+  xPositions[i] =random(100, width -100);
+  yPositions[i] =random(100, height -250);
 
   overlapping = false;
 
@@ -35,8 +35,8 @@ while (overlapping) {
     overlapping =true;
   }
 
-  if (xPositions[i] +circleSizes[i]/2 >950 &&
-      xPositions[i] -circleSizes[i]/2 <1090 &&
+  if (xPositions[i] +circleSizes[i]/2 >750 &&
+      xPositions[i] -circleSizes[i]/2 <890 &&
       yPositions[i] +circleSizes[i]/2 >250 &&
       yPositions[i] -circleSizes[i]/2 <330) {
     overlapping = true;
@@ -49,8 +49,8 @@ while (overlapping) {
     overlapping = true;
   }
 
-  if (xPositions[i] +circleSizes[i]/2 >950 &&
-      xPositions[i] -circleSizes[i]/2 <1090 &&
+  if (xPositions[i] +circleSizes[i]/2 >750 &&
+      xPositions[i] -circleSizes[i]/2 <890 &&
       yPositions[i] +circleSizes[i]/2 >550 &&
       yPositions[i] -circleSizes[i]/2 <630) {
     overlapping =true;
@@ -63,7 +63,7 @@ while (overlapping) {
     );
 
     float minDistance=
-      (circleSizes[i] +circleSizes[j]) /2 +10;
+      (circleSizes[i] +circleSizes[j]) /2 +11;
 
     if (distance <minDistance) {
       overlapping =true;
@@ -88,29 +88,29 @@ void draw() {
   if (onlineCount >0) {
     stroke(60, 130, 230, 150);
     strokeWeight(constrain(onlineCount, 1, 8));
-    line(420, 290, x -r * 0.7, y -r *0.7);
+    line(420, 290, x - r * 0.7, y - r * 0.7);
   }
 
   if (billboardCount >0) {
     stroke(240, 150, 50, 150);
     strokeWeight(constrain(billboardCount, 1, 8));
-    line(1020, 290, x +r *0.7, y -r *0.7);}
+    line(820, 290, x + r * 0.7, y - r * 0.7);}
 
   if (transportCount >0) {
     stroke(250, 82, 198, 150);
     strokeWeight(constrain(transportCount, 1, 8));
-    line(420, 590, x -r *0.7, y +r *0.7);
+    line(420, 590, x - r * 0.7, y + r * 0.7);
   }
 
   if (shopsCount > 0) {
     stroke(60, 180, 100, 150);
     strokeWeight(constrain(shopsCount, 1, 8));
-    line(1020, 590, x +r *0.7, y +r *0.7);
+    line(820, 590, x + r * 0.7, y + r * 0.7);
   }}
   float onlineX =350;
-float billboardX =950;
+float billboardX =750;
 float transportX =350;
-float shopsX =950;
+float shopsX =750;
 
 float onlineY =250;
 float billboardY =250;
@@ -148,7 +148,7 @@ for (int i =0; i < data.getRowCount(); i++) {
 
   if (data.getInt(i, "billboard") >0) {
     stroke(240, 150, 50, 150);
-    line(1020, 290, x, y);
+    line(820, 290, x, y);
   }
 
   if (data.getInt(i, "transport ") >0) {
@@ -158,7 +158,7 @@ for (int i =0; i < data.getRowCount(); i++) {
 
   if (data.getInt(i, "shops") >0) {
     stroke(60, 180, 100, 150);
-    line(1020, 590, x, y);
+    line(820, 590, x, y);
   }
 }
 noStroke();
