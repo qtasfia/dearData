@@ -74,42 +74,38 @@ while (overlapping) {
 
 void draw() {
   background(255);
-  for (int i = 0; i <data.getRowCount(); i++) {
+  for (int i = 0; i < data.getRowCount(); i++) {
 
   float x =xPositions[i];
   float y =yPositions[i];
 
-  String interest =data.getString(i, "interest");
+  int onlineCount =data.getInt(i, "online");
+  int billboardCount =data.getInt(i, "billboard");
+  int transportCount =data.getInt(i, "transport ");
+  int shopsCount =data.getInt(i, "shops");
 
-  float thickness =1;
+  if (onlineCount >0) {
+    stroke(60, 130, 230, 150);
+    strokeWeight(constrain(onlineCount, 1, 8));
+    line(420, 290, x,y);
+  }
 
-  if (interest.equals("No")) {
-    thickness = 1;
-} else if (interest.equals("Slightly")) {
-    thickness =2;
-} else if (interest.equals("Mostly")) {
-    thickness =5;
-} else if (interest.equals("Fully")) {
-    thickness =8;
-}
+  if (billboardCount >0) {
+    stroke(240, 150, 50, 150);
+    strokeWeight(constrain(billboardCount, 1, 8));
+    line(1020, 290, x, y);}
 
+  if (transportCount >0) {
+    stroke(160, 90, 210, 150);
+    strokeWeight(constrain(transportCount, 1, 8));
+    line(420, 590, x, y);
+  }
 
-  stroke(100, 100, 100, 150);
-  strokeWeight(thickness);
-
-  if (data.getInt(i, "online") > 0) {
-    line(420, 290, x, y);  }
-
-  if (data.getInt(i, "billboard") >0) {
-    line(1020, 290, x, y);  }
-
-
-  if (data.getInt(i, "transport ") >0) {
-    line(420, 590, x, y);}
-
-  if (data.getInt(i, "shops") >0) {
-    line(1020, 590, x, y);  }
-}
+  if (shopsCount > 0) {
+    stroke(60, 180, 100, 150);
+    strokeWeight(constrain(shopsCount, 1, 8));
+    line(1020, 590, x, y);
+  }}
   float onlineX =350;
 float billboardX =950;
 float transportX =350;
