@@ -66,8 +66,10 @@ while (overlapping) {
 
     if (distance <minDistance) {
       overlapping =true;
-      break;}
+      break;
+    }
   }}}}
+
 
 void draw(){
   background(255);
@@ -132,7 +134,7 @@ for (int i =0; i < data.getRowCount(); i++) {
     thickness =1;
   } else if (interest.equals("slightly")) {
     thickness =2;
-  } else if (interest.equals("nostly")){
+  } else if (interest.equals("mostly")){
     thickness =5;
   } else if (interest.equals("fully")){
     thickness =8;}
@@ -153,8 +155,8 @@ for (int i =0; i < data.getRowCount(); i++) {
 
   if (data.getInt(i, "shops") >0) {
     stroke(60, 180, 100, 150);
-    line(820, 590, x, y);}}
-
+    line(820, 590, x, y);}
+}
 noStroke();
 fill(60, 130, 230);
 rect(onlineX, onlineY, rectW, rectH);
@@ -218,7 +220,7 @@ void drawInterestScreen() {
   textAlign(CENTER);
   textSize(25);
   String[] categories ={
-  "media", "food", "beauty", "service", "clothing"};
+  "media", "food", "beauty", "service", "clothing", "tech"};
 
   String currentCategory =categories[screen - 1];
 
@@ -239,7 +241,7 @@ void drawInterestScreen() {
     String category =data.getString(i, "category");
     if (!category.equals(currentCategory)) {
       continue;
-}
+  }
     String interest =data.getString(i, "interest");
 
     float beamLength =15;
@@ -264,7 +266,8 @@ void drawInterestScreen() {
     else if (interest.equals("fully")) {
       beamLength =140;
       beamThickness =7;
-      beamOpacity =220;}
+      beamOpacity =220;
+    }
 
     if (category.equals("media")) {
       stroke(201, 77, 255, beamOpacity);
@@ -276,10 +279,12 @@ void drawInterestScreen() {
     }
     else if (category.equals("beauty")) {
       stroke(150, 180, 220, beamOpacity);
-      fill(150, 180, 220);}
+      fill(150, 180, 220);
+    }
     else if (category.equals("service")) {
       stroke(76, 234, 82, beamOpacity);
-      fill(76, 234, 82);}
+      fill(76, 234, 82);
+    }
     else if (category.equals("clothing")) {
       stroke(206, 59, 59, beamOpacity);
       fill(206, 59, 59);
@@ -324,13 +329,11 @@ void keyPressed() {
   if (key ==' ') {
     screen++;
 
-    if (screen >5) {
-      screen = 0;
-    }}
+    if (screen >6) {
+      screen = 0;}}
 
-  if (key == 'i' ||key == 'I') {
+  if (key =='i' ||key =='I') {
     showInterest =!showInterest;}
 
-  if (key == 'a' ||key == 'A') {
-    showNames =!showNames;}
-}
+  if (key =='a' ||key =='A') {
+    showNames =!showNames;}}
