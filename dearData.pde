@@ -78,6 +78,7 @@ void draw() {
 
   float x =xPositions[i];
   float y =yPositions[i];
+  float r =circleSizes[i] /2;
 
   int onlineCount =data.getInt(i, "online");
   int billboardCount =data.getInt(i, "billboard");
@@ -87,24 +88,24 @@ void draw() {
   if (onlineCount >0) {
     stroke(60, 130, 230, 150);
     strokeWeight(constrain(onlineCount, 1, 8));
-    line(420, 290, x,y);
+    line(420, 290, x -r * 0.7, y -r *0.7);
   }
 
   if (billboardCount >0) {
     stroke(240, 150, 50, 150);
     strokeWeight(constrain(billboardCount, 1, 8));
-    line(1020, 290, x, y);}
+    line(1020, 290, x +r *0.7, y -r *0.7);}
 
   if (transportCount >0) {
-    stroke(160, 90, 210, 150);
+    stroke(250, 82, 198, 150);
     strokeWeight(constrain(transportCount, 1, 8));
-    line(420, 590, x, y);
+    line(420, 590, x -r *0.7, y +r *0.7);
   }
 
   if (shopsCount > 0) {
     stroke(60, 180, 100, 150);
     strokeWeight(constrain(shopsCount, 1, 8));
-    line(1020, 590, x, y);
+    line(1020, 590, x +r *0.7, y +r *0.7);
   }}
   float onlineX =350;
 float billboardX =950;
