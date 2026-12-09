@@ -4,6 +4,8 @@ float[] xPositions;
 float[] yPositions;
 float[] circleSizes;
 
+boolean showNames = false;
+
 void setup() {
   size(1220, 1045);
 
@@ -214,9 +216,11 @@ ellipse(x, y, circleSize, circleSize);
 
     ellipse(x, y, circleSize, circleSize);
 
+    if (showNames) {
     fill(0);
     textAlign(CENTER);
     text(advert, x, y +circleSize /2 +15);
+}
   }
 }
 class Advert {
@@ -235,3 +239,9 @@ class Advert {
     circleSize =100;
   } else {
     circleSize =150;}}}
+    
+void keyPressed() {
+  if (key =='a' || key =='A') {
+    showNames =!showNames;
+  }
+}
